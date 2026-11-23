@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="search" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\search.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="edit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\edit.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="delete" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\delete.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="pictureIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pictureIcon.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="Menu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Menu.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="user" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\user.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuThongKe" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuThongKe.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuTrangChu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuTrangChu.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuQuanLyTaiKhoan" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuQuanLyTaiKhoan.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuLoaiPhong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuLoaiPhong.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuQuanLyNhanVien" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuQuanLyNhanVien.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuQuanLyKhachHang" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuQuanLyKhachHang.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuPhong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuPhong.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuTienNghi" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuTienNghi.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuQuanLyDichVu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuQuanLyDichVu.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuSoDoPhong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuSoDoPhong.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuDatPhong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuDatPhong.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="MenuDanhSachHoaDon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\MenuDanhSachHoaDon.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="DichVu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DichVu.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="TienNghi" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TienNghi.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="KhachHang" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\KhachHang.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="NhanVien" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\NhanVien.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="Phong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Phong.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="Giuong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Giuong.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="details" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\details.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="Add" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Add.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="DangNhap" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DangNhap.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="HotelLogo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HotelLogo.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="Avatar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Avatar.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+</root>

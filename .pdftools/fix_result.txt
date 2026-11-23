@@ -1,0 +1,42 @@
+﻿Changed database context to 'HotelManagement'.
+
+(3 rows affected)
+
+(2 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(5 rows affected)
+
+(4 rows affected)
+
+(4 rows affected)
+MaPH  TTPH                 TTDD                 GhiChu                                                                                              
+----- -------------------- -------------------- ----------------------------------------------------------------------------------------------------
+PH001 Bình thường          Sạch                 View biển                                                                                           
+PH002 Bình thường          Sạch                 NULL                                                                                                
+PH003 Bình thường          Sạch                 Ban công                                                                                            
+PH004 Bình thường          Bẩn                  Đang dọn                                                                                            
+PH005 Bình thường          Sạch                 Phòng VIP                                                                                           
+
+(5 rows affected)
+MaTN  TenTN                                             
+----- --------------------------------------------------
+TN001 TV                                                
+TN002 Điều hòa                                          
+TN003 Wifi                                              
+TN004 Minibar                                           
+
+(4 rows affected)
+MaDV  TenDV                LoaiDV              
+----- -------------------- --------------------
+DV001 Giặt ủi              Giặt ủi             
+DV002 Ăn sáng              Ăn uống             
+DV003 Đưa đón sân bay      Vận chuyển          
+DV004 Spa                  Làm đẹp             
+
+(4 rows affected)

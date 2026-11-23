@@ -1,0 +1,9 @@
+﻿b         c          
+--------- -----------
+NhanVien            1
+KhachHang           0
+Phong               0
+DichVu              1
+TienNghi            0
+
+(5 rows affected)

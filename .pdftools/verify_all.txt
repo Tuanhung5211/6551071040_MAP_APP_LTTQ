@@ -1,0 +1,29 @@
+﻿MaNV  TenNV                                              ChucVu                                             GioiTinh
+----- -------------------------------------------------- -------------------------------------------------- --------
+NV001 Nguyễn Văn Admin                                   Quản trị viên                                      Nam     
+NV002 Trần Thị Lễ Tân                                    Lễ tân                                             Nữ      
+NV003 Lê Văn Kế Toán                                     Kế toán                                            Nam     
+
+(3 rows affected)
+MaKH  TenKH                                              QuocTich                       GioiTinh
+----- -------------------------------------------------- ------------------------------ --------
+KH001 Nguyễn Văn A                                       Việt Nam                       Nam     
+KH002 Trần Thị B                                         Việt Nam                       Nữ      
+
+(2 rows affected)
+MaTN  TenTN                                             
+----- --------------------------------------------------
+TN001 TV                                                
+TN002 Điều hòa                                          
+TN003 Wifi                                              
+TN004 Minibar                                           
+
+(4 rows affected)
+MaDV  TenDV                LoaiDV              
+----- -------------------- --------------------
+DV001 Giặt ủi              Giặt ủi             
+DV002 Ăn sáng              Ăn uống             
+DV003 Đưa đón sân bay      Vận chuyển          
+DV004 Spa                  Làm đẹp             
+
+(4 rows affected)
