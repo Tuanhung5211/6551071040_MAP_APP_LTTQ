@@ -69,6 +69,25 @@ namespace HotelManagement.SoDoPhong
             _dangKhoiTao = false;
 
             LoadDanhSachPhongTrong();
+            ChonPhongBanDau();
+        }
+
+        // FormSoDoPhong truyền mã phòng đang chọn qua Tag -> tự động đưa vào danh sách đã chọn
+        private void ChonPhongBanDau()
+        {
+            string? maPhong = Tag?.ToString();
+            if (string.IsNullOrWhiteSpace(maPhong))
+                return;
+
+            foreach (DataGridViewRow dong in dtgDanhSachPhongTrong.Rows)
+            {
+                if (string.Equals(dong.Cells["MaPH"].Value?.ToString(), maPhong,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    ThemPhongVaoDanhSach(dong);
+                    break;
+                }
+            }
         }
 
         private void KhoiTaoGridPhongTrong()
@@ -149,6 +168,7 @@ namespace HotelManagement.SoDoPhong
             if (_dangKhoiTao) return;
 
             CapNhatNgayKetThucToiThieu();
+            CapNhatThoiGianCacPhongDaChon();
             LoadDanhSachPhongTrong();
         }
 
@@ -156,7 +176,24 @@ namespace HotelManagement.SoDoPhong
         {
             if (_dangKhoiTao) return;
 
+            CapNhatThoiGianCacPhongDaChon();
             LoadDanhSachPhongTrong();
+        }
+
+        // Đổi ngày/giờ thì đồng bộ lại lịch của các phòng đã chọn, tránh lưu lịch cũ.
+        private void CapNhatThoiGianCacPhongDaChon()
+        {
+            DateTime? checkIn = LayThoiGian(dtpNgayBD, cbGioDen, cbDangGioDen);
+            DateTime? checkOut = LayThoiGian(dtpNgayKT, cbGioDi, cbDangGioDi);
+
+            if (checkIn == null || checkOut == null)
+                return;
+
+            foreach (DataGridViewRow dong in dtgDanhSachPhongDaChon.Rows)
+            {
+                dong.Cells["NgayBatDau"].Value = checkIn.Value;
+                dong.Cells["NgayKetThuc"].Value = checkOut.Value;
+            }
         }
 
         private void LoadDanhSachPhongTrong()
@@ -214,6 +251,11 @@ namespace HotelManagement.SoDoPhong
                 return;
 
             var dong = dtgDanhSachPhongTrong.Rows[e.RowIndex];
+            ThemPhongVaoDanhSach(dong);
+        }
+
+        private void ThemPhongVaoDanhSach(DataGridViewRow dong)
+        {
             string? maPhong = dong.Cells["MaPH"].Value?.ToString();
 
             if (string.IsNullOrEmpty(maPhong))

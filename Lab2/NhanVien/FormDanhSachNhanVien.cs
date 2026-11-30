@@ -64,10 +64,12 @@ public partial class FormDanhSachNhanVien : Form
         dtgDanhSachNhanVien.Columns["DiaChi"]!.FillWeight = 15;
         dtgDanhSachNhanVien.Columns["Email"]!.FillWeight = 15;
         dtgDanhSachNhanVien.Columns["Luong"]!.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        dtgDanhSachNhanVien.Columns["Luong"]!.DefaultCellStyle.Format = "#,##0' ₫'";
+        dtgDanhSachNhanVien.Columns["Luong"]!.DefaultCellStyle.FormatProvider = ViVN;
 
         var suaCol = new DataGridViewImageColumn
         {
-            Name = "colSua",
+            Name = "Sua",
             HeaderText = "Sửa",
             ImageLayout = DataGridViewImageCellLayout.Zoom,
             AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -77,7 +79,7 @@ public partial class FormDanhSachNhanVien : Form
 
         var xoaCol = new DataGridViewImageColumn
         {
-            Name = "colXoa",
+            Name = "Xoa",
             HeaderText = "Xóa",
             ImageLayout = DataGridViewImageCellLayout.Zoom,
             AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -138,7 +140,7 @@ public partial class FormDanhSachNhanVien : Form
                     nv.MaNv,
                     nv.TenNv,
                     nv.ChucVu,
-                    nv.Luong.ToString("C0", ViVN),
+                    nv.Luong,
                     nv.Sdt ?? "",
                     nv.Cccd ?? "",
                     nv.NgaySinh.ToDateTime(TimeOnly.MinValue).ToString("dd/MM/yyyy"),
@@ -181,8 +183,8 @@ public partial class FormDanhSachNhanVien : Form
         if (laSua)
         {
             using var f = new FormSuaNhanVien(maNV);
-            if (f.ShowDialog() == DialogResult.OK)
-                LoadDanhSachNhanVien(txtTimKiem.Text.Trim());
+            f.ShowDialog();
+            LoadDanhSachNhanVien(txtTimKiem.Text.Trim());
             return;
         }
 
@@ -199,7 +201,7 @@ public partial class FormDanhSachNhanVien : Form
         {
             using var db = new HotelManagementContext();
 
-            // Include để kiểm tra các tài khoản liên kết trước khi xóa mềm.
+            // Xóa mềm nhân viên và toàn bộ tài khoản liên kết (theo tài liệu lab 2).
             var nhanVien = db.NhanViens
                 .Include(n => n.TaiKhoans)
                 .FirstOrDefault(n => n.MaNv == maNV && n.DaXoa != true);
@@ -211,17 +213,11 @@ public partial class FormDanhSachNhanVien : Form
                 return;
             }
 
-            var taiKhoans = nhanVien.TaiKhoans.Where(t => t.DaXoa != true).ToList();
-            if (taiKhoans.Count > 0)
-            {
-                MessageBox.Show(
-                    "Không thể xóa nhân viên này vì vẫn còn " + taiKhoans.Count +
-                    " tài khoản đang liên kết. Vui lòng xóa các tài khoản trước!",
-                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             nhanVien.DaXoa = true;
+            foreach (var taiKhoan in nhanVien.TaiKhoans)
+            {
+                taiKhoan.DaXoa = true;
+            }
 
             if (db.SaveChanges() > 0)
             {
@@ -280,8 +276,19 @@ public partial class FormDanhSachNhanVien : Form
                 {
                     for (int j = 0; j < tenCot.Length; j++)
                     {
-                        worksheet.Cell(i + 2, j + 1).Value =
-                            dtgDanhSachNhanVien.Rows[i].Cells[tenCot[j]].Value?.ToString() ?? "";
+                        var o = worksheet.Cell(i + 2, j + 1);
+                        object? giaTri = dtgDanhSachNhanVien.Rows[i].Cells[tenCot[j]].Value;
+
+                        // Lương được lưu dưới dạng số trong lưới để xuất Excel đúng kiểu số.
+                        if (giaTri is decimal tien)
+                        {
+                            o.Value = tien;
+                            o.Style.NumberFormat.Format = "#,##0";
+                        }
+                        else
+                        {
+                            o.Value = giaTri?.ToString() ?? "";
+                        }
                     }
                 }
 
@@ -311,7 +318,7 @@ public partial class FormDanhSachNhanVien : Form
     private void btnThemMoi_Click(object sender, EventArgs e)
     {
         using var f = new FormThemNhanVien();
-        if (f.ShowDialog() == DialogResult.OK)
-            LoadDanhSachNhanVien(txtTimKiem.Text.Trim());
+        f.ShowDialog();
+        LoadDanhSachNhanVien(txtTimKiem.Text.Trim());
     }
 }

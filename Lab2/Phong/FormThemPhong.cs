@@ -50,11 +50,20 @@ namespace HotelManagement.Phong
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-            if (cbTrangThaiPhong.Items.Count > 0) cbTrangThaiPhong.SelectedIndex = 0;
-            if (cbTinhTrangDonDep.Items.Count > 0) cbTinhTrangDonDep.SelectedIndex = 0;
+            // Chọn mặc định theo giá trị trong tài liệu lab, không phụ thuộc thứ tự item
+            // trong Designer (Designer hiện có các giá trị cũ "Sạch"/"Bẩn" đứng trước).
+            ChonGiaTriMacDinh(cbTrangThaiPhong, "Bình thường");
+            ChonGiaTriMacDinh(cbTinhTrangDonDep, "Đã dọn dẹp");
 
             txtMaPhong.Focus();
             txtMaPhong.SelectAll();
+        }
+
+        // Chọn đúng giá trị mặc định theo tên, fallback về item đầu tiên nếu thiếu.
+        private static void ChonGiaTriMacDinh(ComboBox combo, string giaTriMacDinh)
+        {
+            int idx = combo.FindStringExact(giaTriMacDinh);
+            combo.SelectedIndex = idx >= 0 ? idx : (combo.Items.Count > 0 ? 0 : -1);
         }
 
         // Gợi ý mã phòng tiếp theo dạng "PH" + 3 chữ số (PH001, PH002, ...)

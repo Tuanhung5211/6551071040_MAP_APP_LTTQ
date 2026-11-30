@@ -48,7 +48,7 @@ public partial class FormThemLoaiPhong : Form
             return;
         }
 
-        if (!decimal.TryParse(txtGiaNgay.Text.Trim(), out decimal giaNgay) || giaNgay < 0)
+        if (!decimal.TryParse(txtGiaNgay.Text.Trim(), out decimal giaNgay) || giaNgay <= 0)
         {
             MessageBox.Show("Giá ngày không hợp lệ!", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -56,7 +56,7 @@ public partial class FormThemLoaiPhong : Form
             return;
         }
 
-        if (!decimal.TryParse(txtGiaGio.Text.Trim(), out decimal giaGio) || giaGio < 0)
+        if (!decimal.TryParse(txtGiaGio.Text.Trim(), out decimal giaGio) || giaGio <= 0)
         {
             MessageBox.Show("Giá giờ không hợp lệ!", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);

@@ -162,6 +162,17 @@ namespace HotelManagement.SoDoPhong
                 if (ttdd != null) query = query.Where(p => p.Ttdd == ttdd);
                 if (maPhong.Length > 0) query = query.Where(p => p.MaPh.Contains(maPhong));
 
+                // Tick "chọn ngày" thì chỉ giữ lại phòng còn trống theo ngày đó:
+                // phòng phải đang "Bình thường" và không có phiếu đặt nào bao trùm ngày chọn.
+                if (dtNgayChon.Checked)
+                {
+                    DateTime ngayChon = dtNgayChon.Value.Date;
+                    query = query.Where(p => p.Ttph == "Bình thường"
+                        && !p.Ctdps.Any(c => c.DaXoa != true
+                                          && ngayChon >= c.CheckIn.Date
+                                          && ngayChon < c.CheckOut.Date));
+                }
+
                 var dsPhong = query
                     .OrderBy(p => p.MaPh)
                     .Select(p => new
@@ -174,7 +185,8 @@ namespace HotelManagement.SoDoPhong
                     })
                     .ToList();
 
-                // Các phiếu đặt còn hiệu lực -> đánh dấu phòng đang có khách lên sơ đồ
+                // Thời điểm xem: ngày đang chọn + giờ trên dateTimePicker2 (hoặc hiện tại)
+                // dùng để đánh dấu phòng đang có khách lên sơ đồ.
                 DateTime thoiDiemXem = dtNgayChon.Checked
                     ? dtNgayChon.Value.Date.Add(dateTimePicker2.Value.TimeOfDay)
                     : DateTime.Now;
@@ -339,10 +351,13 @@ namespace HotelManagement.SoDoPhong
 
         private void MoFormDatPhong(string? maPhong)
         {
-            if (!CoTheDatPhong(maPhong))
+            // Chỉ cảnh báo, không chặn: phòng có thể trống vào ngày đặt trong tương lai.
+            // FormDatPhong sẽ kiểm tra lịch và trạng thái lại theo ngày/giờ thực tế.
+            if (!CoTheDatPhong(maPhong) &&
+                MessageBox.Show("Phòng này đang có khách hoặc không ở trạng thái trống tại thời điểm hiện tại.\n" +
+                                "Bạn có muốn tiếp tục đặt cho ngày khác không?",
+                    "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             {
-                MessageBox.Show("Phòng này đang có khách hoặc không ở trạng thái trống, không thể đặt.",
-                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

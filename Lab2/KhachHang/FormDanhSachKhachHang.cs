@@ -58,7 +58,7 @@ namespace HotelManagement.KhachHang
 
             DataGridViewImageColumn suaCol = new DataGridViewImageColumn
             {
-                Name = "colSua",
+                Name = "Sua",
                 HeaderText = "Sửa",
                 ImageLayout = DataGridViewImageCellLayout.Zoom,
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -68,7 +68,7 @@ namespace HotelManagement.KhachHang
 
             DataGridViewImageColumn xoaCol = new DataGridViewImageColumn
             {
-                Name = "colXoa",
+                Name = "Xoa",
                 HeaderText = "Xóa",
                 ImageLayout = DataGridViewImageCellLayout.Zoom,
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -218,9 +218,10 @@ namespace HotelManagement.KhachHang
         {
             using (FormThemKhachHang f = new FormThemKhachHang())
             {
-                if (f.ShowDialog() == DialogResult.OK)
-                    LoadDanhSachKhachHang(txtTimKiem.Text.Trim());
+                f.ShowDialog();
             }
+
+            LoadDanhSachKhachHang(txtTimKiem.Text.Trim());
         }
 
         private void dtgDanhSachKhachHang_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -229,20 +230,21 @@ namespace HotelManagement.KhachHang
                 return;
 
             string tenCot = dtgDanhSachKhachHang.Columns[e.ColumnIndex].Name;
-            if (tenCot != "colSua" && tenCot != "colXoa")
+            if (tenCot != "Sua" && tenCot != "Xoa" && tenCot != "colSua" && tenCot != "colXoa")
                 return;
 
             string maKH = dtgDanhSachKhachHang.Rows[e.RowIndex].Cells["MaKH"].Value?.ToString() ?? "";
             if (string.IsNullOrEmpty(maKH))
                 return;
 
-            if (tenCot == "colSua")
+            if (tenCot == "Sua" || tenCot == "colSua")
             {
                 using (FormSuaKhachHang f = new FormSuaKhachHang { MaKhachHang = maKH })
                 {
-                    if (f.ShowDialog() == DialogResult.OK)
-                        LoadDanhSachKhachHang(txtTimKiem.Text.Trim());
+                    f.ShowDialog();
                 }
+
+                LoadDanhSachKhachHang(txtTimKiem.Text.Trim());
                 return;
             }
 
@@ -254,7 +256,7 @@ namespace HotelManagement.KhachHang
             {
                 using var db = new HotelManagementContext();
 
-                var khachHang = db.KhachHangs.FirstOrDefault(k => k.MaKh == maKH);
+                var khachHang = db.KhachHangs.FirstOrDefault(k => k.MaKh == maKH && k.DaXoa != true);
                 if (khachHang == null)
                 {
                     MessageBox.Show("Không tìm thấy khách hàng cần xóa!", "Thông báo",

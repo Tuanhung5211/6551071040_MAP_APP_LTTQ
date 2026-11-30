@@ -153,9 +153,8 @@ public partial class FormDanhSachLoaiPhong : Form
         }
         else if (tenCot == "colTienNghi")
         {
-            using (var formChiTiet = new FormDanhSachChiTietTienNghi())
+            using (var formChiTiet = new FormDanhSachChiTietTienNghi(maLPH, tenLPH ?? ""))
             {
-                formChiTiet.MaLoaiPhong = maLPH;
                 formChiTiet.ShowDialog();
             }
         }

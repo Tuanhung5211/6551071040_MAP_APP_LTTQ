@@ -204,12 +204,12 @@ namespace HotelManagement.DichVu
             }
             catch (DbUpdateException ex)
             {
-                MessageBox.Show("Lỗi: " + (ex.InnerException?.Message ?? ex.Message), "Lỗi",
+                MessageBox.Show("Lỗi: " + (ex.InnerException?.Message ?? ex.Message), "Lỗi khi thêm",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi",
+                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi khi thêm",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

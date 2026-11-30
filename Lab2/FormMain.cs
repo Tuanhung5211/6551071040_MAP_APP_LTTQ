@@ -1,11 +1,14 @@
-using HotelManagement.ChiTietTienNghi;
+using HotelManagement.BaoCao;
 using HotelManagement.DangNhap;
 using HotelManagement.DichVu;
+using HotelManagement.HoaDon;
 using HotelManagement.KhachHang;
 using HotelManagement.LoaiPhong;
 using HotelManagement.NhanVien;
+using HotelManagement.PhieuThue;
 using HotelManagement.Phong;
 using HotelManagement.SoDoPhong;
+using HotelManagement.TaiKhoan;
 using HotelManagement.TienNghi;
 
 namespace HotelManagement;
@@ -25,15 +28,24 @@ public partial class FormMain : Form
         btnSoDoPhong.Click += (_, _) => MoFormCon(new FormSoDoPhong());
         btnQuanLyPhong.Click += (_, _) => MoFormCon(new FormDanhSachPhong());
         button4.Click += (_, _) => MoFormCon(new FormDanhSachLoaiPhong());
-        button9.Click += (_, _) => MoFormCon(new FormDatPhong());
-        button6.Click += (_, _) => MoFormCon(new FormDanhSachKhachHang());
-        button7.Click += (_, _) => MoFormCon(new FormDanhSachNhanVien());
-        button11.Click += (_, _) => MoFormCon(new FormDanhSachDichVu());
-        button12.Click += (_, _) => MoFormCon(new FormDanhSachTienNghi());
-        button13.Click += (_, _) => HienThiDangPhatTrien("Thống kê doanh thu");
-        button5.Click += (_, _) => HienThiDangPhatTrien("Danh sách tài khoản");
-        button10.Click += (_, _) => HienThiDangPhatTrien("Danh sách hóa đơn");
+        button9.Click += (_, _) => MoFormCon(new FormDanhSachPhieuThue());
+        button6.Click += button6_Click;
+        button7.Click += button7_Click;
+        button11.Click += button11_Click;
+        button12.Click += button12_Click;
+        button13.Click += (_, _) => MoFormCon(new FormBaoCaoThongKe());
+        button5.Click += (_, _) => MoFormCon(new FormDanhSachTaiKhoan());
+        button10.Click += (_, _) => MoFormCon(new FormDanhSachHoaDon());
     }
+
+    // Các handler theo đúng tên trong tài liệu lab 2.
+    private void button6_Click(object? sender, EventArgs e) => MoFormCon(new FormDanhSachKhachHang());
+
+    private void button7_Click(object? sender, EventArgs e) => MoFormCon(new FormDanhSachNhanVien());
+
+    private void button11_Click(object? sender, EventArgs e) => MoFormCon(new FormDanhSachDichVu());
+
+    private void button12_Click(object? sender, EventArgs e) => MoFormCon(new FormDanhSachTienNghi());
 
     private void FormMain_Load(object sender, EventArgs e)
     {

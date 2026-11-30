@@ -78,25 +78,25 @@ public partial class FormThemNhanVien : Form
             return;
         }
 
-        if (!decimal.TryParse(luong, NumberStyles.None, CultureInfo.InvariantCulture, out decimal luongSo) || luongSo < 0)
+        if (!decimal.TryParse(luong, NumberStyles.None, CultureInfo.InvariantCulture, out decimal luongSo) || luongSo <= 0)
         {
-            MessageBox.Show("Lương phải là số không âm.", "Thông báo",
+            MessageBox.Show("Lương phải là số lớn hơn 0.", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             txtLuong.Focus();
             return;
         }
 
-        if (!ToanChuSo(sdt) || sdt.Length > 10)
+        if (!ToanChuSo(sdt) || sdt.Length < 9 || sdt.Length > 10)
         {
-            MessageBox.Show("Số điện thoại chỉ được chứa chữ số (tối đa 10 chữ số).", "Thông báo",
+            MessageBox.Show("Số điện thoại phải gồm 9 đến 10 chữ số.", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             txtSoDT.Focus();
             return;
         }
 
-        if (!ToanChuSo(cccd) || cccd.Length > 12)
+        if (!ToanChuSo(cccd) || cccd.Length != 12)
         {
-            MessageBox.Show("Số CCCD chỉ được chứa chữ số (tối đa 12 chữ số).", "Thông báo",
+            MessageBox.Show("Số CCCD phải gồm đúng 12 chữ số.", "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             txtSoCCCD.Focus();
             return;

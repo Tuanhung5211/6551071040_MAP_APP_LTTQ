@@ -182,11 +182,10 @@ namespace HotelManagement.TienNghi
         {
             using (FormThemTienNghi f = new FormThemTienNghi())
             {
-                if (f.ShowDialog() == DialogResult.OK)
-                {
-                    LoadDanhSachTienNghi(txtTimKiem.Text.Trim());
-                }
+                f.ShowDialog();
             }
+
+            LoadDanhSachTienNghi(txtTimKiem.Text.Trim());
         }
 
         private void dtgDanhSachTienNghi_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -213,11 +212,10 @@ namespace HotelManagement.TienNghi
                 using (FormSuaTienNghi f = new FormSuaTienNghi())
                 {
                     f.MaTienNghi = maTN;
-                    if (f.ShowDialog() == DialogResult.OK)
-                    {
-                        LoadDanhSachTienNghi(txtTimKiem.Text.Trim());
-                    }
+                    f.ShowDialog();
                 }
+
+                LoadDanhSachTienNghi(txtTimKiem.Text.Trim());
                 return;
             }
 
@@ -231,7 +229,7 @@ namespace HotelManagement.TienNghi
             {
                 using var db = new HotelManagementContext();
 
-                var tienNghi = db.TienNghis.FirstOrDefault(t => t.MaTn == maTN);
+                var tienNghi = db.TienNghis.FirstOrDefault(t => t.MaTn == maTN && t.DaXoa != true);
                 if (tienNghi == null)
                 {
                     MessageBox.Show("Không tìm thấy tiện nghi cần xóa!", "Thông báo",
